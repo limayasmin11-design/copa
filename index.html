@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo FIFA • 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap');
+        
+        :root {
+            --primary: #00A651;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Poppins', system_ui, sans-serif;
+            font-weight: 700;
+        }
+
+        .soccer-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), 
+                        url('https://picsum.photos/id/1018/2000/1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .nav-active {
+            color: #00A651;
+            font-weight: 600;
+        }
+
+        .winner-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .winner-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .worldcup-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .worldcup-table th {
+            background-color: #111827;
+            color: #00A651;
+            font-weight: 600;
+        }
+        
+        .worldcup-table tr:hover {
+            background-color: #1f2937;
+        }
+
+        .soccer-ball {
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .fact-card {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- Navbar -->
+    <nav class="bg-zinc-900 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-11 h-11 bg-emerald-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-tachometer-alt text-white text-3xl"></i>
+                        </div>
+                        <div>
+                            <span class="title-font text-3xl font-bold tracking-tighter">COPA</span>
+                            <span class="title-font text-3xl font-bold text-emerald-500 tracking-tighter">2026</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#sobre" class="hover:text-emerald-400 transition-colors">Sobre</a>
+                    <a href="#historia" class="hover:text-emerald-400 transition-colors">História</a>
+                    <a href="#vencedores" class="hover:text-emerald-400 transition-colors">Vencedores</a>
+                    <a href="#curiosidades" class="hover:text-emerald-400 transition-colors">Curiosidades</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <div class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 transition-colors text-sm font-semibold rounded-3xl flex items-center gap-x-2 cursor-pointer" onclick="show2026Info()">
+                        <i class="fa-solid fa-globe mr-1"></i>
+                        <span class="hidden sm:inline">Copa 2026</span>
+                    </div>
+                    <button onclick="copyCode()" 
+                            class="px-4 py-2 text-sm font-medium border border-zinc-700 hover:bg-zinc-800 transition-colors rounded-3xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-copy"></i>
+                        <span class="hidden sm:inline">Copiar código</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="soccer-bg h-screen flex items-center relative">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-x-3 mb-4">
+                    <div class="px-4 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl text-sm font-medium flex items-center gap-x-2 w-fit">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span>Em andamento • 2026</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-black tracking-tighter leading-none mb-4">
+                    COPA DO MUNDO<br>
+                    <span class="text-emerald-500">FIFA 2026</span>
+                </h1>
+                
+                <p class="text-2xl text-zinc-300 max-w-md mb-8">
+                    O maior evento esportivo do planeta
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('vencedores').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 transition-all text-lg font-semibold rounded-3xl flex items-center gap-x-3">
+                        <span>Ver os campeões</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="showRandomFact()" 
+                            class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 transition-all text-lg font-semibold rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Fato Aleatório</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating soccer ball -->
+        <div class="absolute bottom-10 right-10 hidden xl:block">
+            <div class="text-[120px] opacity-10 soccer-ball">
+                ⚽
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="bg-zinc-900 border-b border-zinc-800">
+        <div class="max-w-screen-xl mx-auto px-6 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl font-black text-emerald-500 stat-number">23</div>
+                    <div>
+                        <div class="text-sm text-zinc-400">EDIÇÕES</div>
+                        <div class="font-semibold">desde 1930</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl font-black text-emerald-500 stat-number">5</div>
+                    <div>
+                        <div class="text-sm text-zinc-400">TÍTULOS</div>
+                        <div class="font-semibold">Brasil (recorde)</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl font-black text-emerald-500 stat-number">48</div>
+                    <div>
+                        <div class="text-sm text-zinc-400">SELEÇÕES</div>
+                        <div class="font-semibold">na Copa 2026</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-x-4">
+                    <div class="text-5xl font-black text-emerald-500 stat-number">211</div>
+                    <div>
+                        <div class="text-sm text-zinc-400">PAÍSES</div>
+                        <div class="font-semibold">já participaram</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sobre a Copa -->
+    <section id="sobre" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-block px-4 py-1 bg-emerald-950 text-emerald-400 text-sm font-medium rounded-3xl mb-4">
+                    O QUE É A COPA DO MUNDO
+                </div>
+                <h2 class="section-header mb-6">O maior torneio<br>de futebol do mundo</h2>
+                <div class="space-y-4 text-zinc-300 text-lg">
+                    <p>A <strong class="text-white">Copa do Mundo FIFA</strong> é o principal torneio internacional de futebol masculino organizado pela FIFA. Realizada a cada quatro anos, reúne as melhores seleções nacionais do planeta.</p>
+                    <p>É considerada o evento esportivo mais assistido do mundo, com bilhões de telespectadores.</p>
+                </div>
+            </div>
+            
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                <div class="flex items-center gap-x-4 mb-6">
+                    <i class="fa-solid fa-globe text-4xl text-emerald-500"></i>
+                    <div>
+                        <div class="font-semibold text-xl">Copa do Mundo 2026</div>
+                        <div class="text-emerald-400">Estados Unidos • Canadá • México</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                        <div class="text-3xl font-black">11</div>
+                        <div class="text-xs text-zinc-400 mt-1">JUNHO</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black">48</div>
+                        <div class="text-xs text-zinc-400 mt-1">SELEÇÕES</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-black">104</div>
+                        <div class="text-xs text-zinc-400 mt-1">JOGOS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- História -->
+    <section id="historia" class="bg-zinc-900 py-20">
+        <div class="max-w-screen-xl mx-auto px-6">
+            <div class="max-w-2xl mb-12">
+                <div class="text-emerald-500 font-semibold mb-2">DESDE 1930</div>
+                <h2 class="section-header">Uma história<br>de paixão e glória</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-zinc-950 border border-zinc-800 p-7 rounded-3xl">
+                    <div class="text-emerald-500 text-4xl mb-4">1930</div>
+                    <div class="font-semibold mb-2">Primeira Copa</div>
+                    <p class="text-zinc-400">Realizada no Uruguai com apenas 13 seleções. O Uruguai venceu na final contra a Argentina.</p>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 p-7 rounded-3xl">
+                    <div class="text-emerald-500 text-4xl mb-4">1950</div>
+                    <div class="font-semibold mb-2">O "Maracanazo"</div>
+                    <p class="text-zinc-400">O Uruguai surpreendeu o Brasil no Maracanã e conquistou o título na frente de quase 200 mil pessoas.</p>
+                </div>
+                <div class="bg-zinc-950 border border-zinc-800 p-7 rounded-3xl">
+                    <div class="text-emerald-500 text-4xl mb-4">2022</div>
+                    <div class="font-semibold mb-2">Argentina campeã</div>
+                    <p class="text-zinc-400">Lionel Messi finalmente conquistou o título mundial após uma final épica contra a França.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vencedores -->
+    <section id="vencedores" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <div class="text-emerald-500 font-semibold mb-1">TODOS OS CAMPEÕES</div>
+                <h2 class="section-header">Histórico de Vencedores</h2>
+            </div>
+            <button onclick="filterTable()" 
+                    class="hidden md:flex items-center gap-x-2 px-5 py-2.5 text-sm border border-zinc-700 hover:bg-zinc-900 rounded-3xl">
+                <i class="fa-solid fa-filter mr-2"></i>
+                <span>Mostrar apenas Brasil</span>
+            </button>
+        </div>
+
+        <!-- Cards dos maiores campeões -->
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <!-- Brasil -->
+            <div class="winner-card bg-zinc-900 border border-emerald-600 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-x-3">
+                        <span class="text-4xl">🇧🇷</span>
+                        <div>
+                            <div class="font-bold text-xl">Brasil</div>
+                            <div class="text-emerald-400 text-sm">5 títulos</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-zinc-400">RECORDE</div>
+                        <div class="text-emerald-500 font-black text-3xl">5</div>
+                    </div>
+                </div>
+                <div class="text-xs text-zinc-400">1958 • 1962 • 1970 • 1994 • 2002</div>
+            </div>
+
+            <!-- Alemanha -->
+            <div class="winner-card bg-zinc-900 border border-zinc-700 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-x-3">
+                        <span class="text-4xl">🇩🇪</span>
+                        <div>
+                            <div class="font-bold text-xl">Alemanha</div>
+                            <div class="text-emerald-400 text-sm">4 títulos</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-zinc-400">TÍTULOS</div>
+                        <div class="font-black text-3xl">4</div>
+                    </div>
+                </div>
+                <div class="text-xs text-zinc-400">1954 • 1974 • 1990 • 2014</div>
+            </div>
+
+            <!-- Itália -->
+            <div class="winner-card bg-zinc-900 border border-zinc-700 rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-x-3">
+                        <span class="text-4xl">🇮🇹</span>
+                        <div>
+                            <div class="font-bold text-xl">Itália</div>
+                            <div class="text-emerald-400 text-sm">4 títulos</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs text-zinc-400">TÍTULOS</div>
+                        <div class="font-black text-3xl">4</div>
+                    </div>
+                </div>
+                <div class="text-xs text-zinc-400">1934 • 1938 • 1982 • 2006</div>
+            </div>
+        </div>
+
+        <!-- Tabela completa -->
+        <div class="overflow-x-auto rounded-3xl border border-zinc-800">
+            <table class="worldcup-table w-full min-w-[700px]">
+                <thead>
+                    <tr>
+                        <th class="px-6 py-4 text-left rounded-tl-3xl">Ano</th>
+                        <th class="px-6 py-4 text-left">Campeão</th>
+                        <th class="px-6 py-4 text-left">Sede</th>
+                        <th class="px-6 py-4 text-center rounded-tr-3xl">Final</th>
+                    </tr>
+                </thead>
+                <tbody id="winnersTable" class="text-sm">
+                    <!-- Populado via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Curiosidades -->
+    <section id="curiosidades" class="max-w-screen-xl mx-auto px-6 py-20">
+        <div class="text-center mb-12">
+            <div class="text-emerald-500 font-semibold mb-2">VOCÊ SABIA?</div>
+            <h2 class="section-header">Curiosidades incríveis</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="fact-card bg-zinc-900 border border-zinc-700 p-7 rounded-3xl">
+                <i class="fa-solid fa-globe text-3xl text-emerald-500 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Brasil, o único pentacampeão</h4>
+                <p class="text-zinc-400">O Brasil é o único país que participou de todas as edições da Copa do Mundo desde 1930.</p>
+            </div>
+            
+            <div class="fact-card bg-zinc-900 border border-zinc-700 p-7 rounded-3xl">
+                <i class="fa-solid fa-tachometer-alt text-3xl text-emerald-500 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Maior goleada da história</h4>
+                <p class="text-zinc-400">Hungria 10 × 1 El Salvador (1982). A maior diferença de gols em uma partida de Copa.</p>
+            </div>
+            
+            <div class="fact-card bg-zinc-900 border border-zinc-700 p-7 rounded-3xl">
+                <i class="fa-solid fa-user text-3xl text-emerald-500 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Messi finalmente campeão</h4>
+                <p class="text-zinc-400">Lionel Messi conquistou seu primeiro título mundial em 2022, aos 35 anos, na final contra a França.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-900 border-t border-zinc-800">
+        <div class="max-w-screen-xl mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-y-4 text-sm text-zinc-400">
+                <div>
+                    Feito com ❤️ para fãs de futebol • 2026
+                </div>
+                <div class="flex items-center gap-x-6">
+                    <a href="#" class="hover:text-white transition-colors">FIFA.com</a>
+                    <a href="#" class="hover:text-white transition-colors">CBF</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#00A651');
+        }
+
+        // Dados dos vencedores
+        const winners = [
+            { year: 1930, champion: "Uruguai", flag: "🇺🇾", host: "Uruguai", final: "4-2" },
+            { year: 1934, champion: "Itália", flag: "🇮🇹", host: "Itália", final: "2-1" },
+            { year: 1938, champion: "Itália", flag: "🇮🇹", host: "França", final: "4-2" },
+            { year: 1950, champion: "Uruguai", flag: "🇺🇾", host: "Brasil", final: "2-1*" },
+            { year: 1954, champion: "Alemanha Ocidental", flag: "🇩🇪", host: "Suíça", final: "3-2" },
+            { year: 1958, champion: "Brasil", flag: "🇧🇷", host: "Suécia", final: "5-2" },
+            { year: 1962, champion: "Brasil", flag: "🇧🇷", host: "Chile", final: "3-1" },
+            { year: 1966, champion: "Inglaterra", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", host: "Inglaterra", final: "4-2" },
+            { year: 1970, champion: "Brasil", flag: "🇧🇷", host: "México", final: "4-1" },
+            { year: 1974, champion: "Alemanha Ocidental", flag: "🇩🇪", host: "Alemanha Ocidental", final: "2-1" },
+            { year: 1978, champion: "Argentina", flag: "🇦🇷", host: "Argentina", final: "3-1" },
+            { year: 1982, champion: "Itália", flag: "🇮🇹", host: "Espanha", final: "3-1" },
+            { year: 1986, champion: "Argentina", flag: "🇦🇷", host: "México", final: "3-2" },
+            { year: 1990, champion: "Alemanha Ocidental", flag: "🇩🇪", host: "Itália", final: "1-0" },
+            { year: 1994, champion: "Brasil", flag: "🇧🇷", host: "Estados Unidos", final: "0-0 (3-2)" },
+            { year: 1998, champion: "França", flag: "🇫🇷", host: "França", final: "3-0" },
+            { year: 2002, champion: "Brasil", flag: "🇧🇷", host: "Coreia do Sul / Japão", final: "2-0" },
+            { year: 2006, champion: "Itália", flag: "🇮🇹", host: "Alemanha", final: "1-1 (5-3)" },
+            { year: 2010, champion: "Espanha", flag: "🇪🇸", host: "África do Sul", final: "1-0" },
+            { year: 2014, champion: "Alemanha", flag: "🇩🇪", host: "Brasil", final: "1-0" },
+            { year: 2018, champion: "França", flag: "🇫🇷", host: "Rússia", final: "4-2" },
+            { year: 2022, champion: "Argentina", flag: "🇦🇷", host: "Qatar", final: "3-3 (4-2)" },
+        ];
+
+        // Popular tabela
+        function populateTable(filteredWinners = winners) {
+            const tbody = document.getElementById('winnersTable');
+            tbody.innerHTML = '';
+            
+            filteredWinners.forEach(w => {
+                const isBrazil = w.champion === "Brasil";
+                const row = document.createElement('tr');
+                row.className = isBrazil ? 'bg-emerald-950/30' : '';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-mono text-emerald-400 font-semibold">${w.year}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-x-3">
+                            <span class="text-2xl">${w.flag}</span>
+                            <span class="font-medium ${isBrazil ? 'text-emerald-400' : ''}">${w.champion}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-zinc-300">${w.host}</td>
+                    <td class="px-6 py-4 text-center font-mono text-sm">${w.final}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Filtrar tabela (mostrar apenas Brasil)
+        let showingOnlyBrazil = false;
+        
+        function filterTable() {
+            const tbody = document.getElementById('winnersTable');
+            showingOnlyBrazil = !showingOnlyBrazil;
+            
+            if (showingOnlyBrazil) {
+                const brazilWinners = winners.filter(w => w.champion === "Brasil");
+                populateTable(brazilWinners);
+                event.currentTarget.innerHTML = `<i class="fa-solid fa-list mr-2"></i> Mostrar todos`;
+            } else {
+                populateTable(winners);
+            }
+        }
+
+        // Fato aleatório
+        const facts = [
+            "O Brasil é o único país pentacampeão da história!",
+            "A Copa de 2026 será a primeira com 48 seleções.",
+            "A final de 1950 teve quase 200 mil pessoas no Maracanã.",
+            "Messi e Ronaldo nunca jogaram uma final de Copa juntos.",
+            "A Alemanha é o único país que ganhou a Copa como sede e como visitante.",
+            "O Uruguai ganhou a primeira e a última Copa do século XX.",
+            "A final de 2022 foi a mais assistida da história do futebol."
+        ];
+
+        function showRandomFact() {
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 flex items-center justify-center z-[999]`;
+            modal.innerHTML = `
+                <div onclick="event.target.remove()" class="absolute inset-0"></div>
+                <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8 max-w-md mx-4 relative z-10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="text-emerald-500">
+                            <i class="fa-solid fa-lightbulb text-3xl"></i>
+                        </div>
+                        <button onclick="event.target.closest('.fixed').remove()" class="text-zinc-400 hover:text-white">
+                            <i class="fa-solid fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4">Curiosidade</h3>
+                    <p class="text-lg text-zinc-200">${randomFact}</p>
+                    
+                    <button onclick="event.target.closest('.fixed').remove()" 
+                            class="mt-6 w-full py-3 bg-emerald-600 hover:bg-emerald-700 transition-colors rounded-3xl font-semibold">
+                        Legal! Quero outro
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Informação sobre 2026
+        function show2026Info() {
+            const modal = document.createElement('div');
+            modal.className = `fixed inset-0 bg-black/70 flex items-center justify-center z-[999]`;
+            modal.innerHTML = `
+                <div onclick="event.target.remove()" class="absolute inset-0"></div>
+                <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8 max-w-lg mx-4 relative z-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <span class="px-3 py-1 bg-emerald-600 text-white text-xs font-bold rounded-3xl">EM ANDAMENTO</span>
+                        </div>
+                        <button onclick="event.target.closest('.fixed').remove()" class="text-zinc-400 hover:text-white">
+                            <i class="fa-solid fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-2">Copa do Mundo 2026</h3>
+                    <p class="text-emerald-400 mb-6">Estados Unidos • Canadá • México</p>
+                    
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between border-b border-zinc-700 pb-3">
+                            <span class="text-zinc-400">Data de início</span>
+                            <span class="font-semibold">11 de junho de 2026</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-700 pb-3">
+                            <span class="text-zinc-400">Seleções participantes</span>
+                            <span class="font-semibold">48 (recorde)</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-700 pb-3">
+                            <span class="text-zinc-400">Jogos</span>
+                            <span class="font-semibold">104 partidas</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-400">Final</span>
+                            <span class="font-semibold">19 de julho de 2026</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-xs text-center text-zinc-400">
+                        A maior Copa do Mundo da história!
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Copiar código
+        function copyCode() {
+            const code = document.documentElement.outerHTML;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = event.currentTarget.innerHTML;
+                const btns = document.querySelectorAll('button');
+                btns.forEach(btn => {
+                    if (btn.innerText.includes('Copiar')) {
+                        const original = btn.innerHTML;
+                        btn.innerHTML = `<i class="fa-solid fa-check mr-2"></i> Copiado!`;
+                        setTimeout(() => {
+                            btn.innerHTML = original;
+                        }, 2000);
+                    }
+                });
+            });
+        }
+
+        // Inicialização
+        function init() {
+            initializeTailwind();
+            
+            // Popular tabela
+            populateTable();
+            
+            // Smooth scroll para links do menu
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const element = document.querySelector(href);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+            
+            // Efeito de destaque no Brasil na tabela ao passar mouse
+            console.log('%c[HTML] Página da Copa do Mundo carregada com sucesso!', 'color:#00A651');
+        }
+
+        // Iniciar tudo
+        window.onload = init;
+    </script>
+</body>
+</html>
